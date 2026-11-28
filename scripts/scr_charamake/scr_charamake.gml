@@ -108,3 +108,44 @@ for (var _i = 0; _i < array_length(_order); _i++) {
 	if _order[_i] == "head_acc" && !_walking {_f = floor(current_time * 0.006) mod sprite_get_number(_sprite)}
 	draw_sprite_ext(_sprite,_f, _x + getOffX * 9,_y + getOffY * 9,9,9,0,c_white,1)}}
 shader_reset()}
+function outfit_write(_b, _outfit) {
+	for (var _i = 0; _i < array_length(global.limbnames); _i++) {
+		buffer_write(_b,buffer_s8,_outfit[$ global.limbnames[_i]])
+		buffer_write(_b,buffer_s8,_outfit.skin[_i])
+		buffer_write(_b,buffer_s8,_outfit.cloth[_i])
+		buffer_write(_b,buffer_s8,_outfit.offx[_i])
+		buffer_write(_b,buffer_s8,_outfit.offy[_i])}
+	buffer_write(_b,buffer_s8,_outfit.outline)}
+function outfit_read(_b) {
+	var _outfit = {skin:array_create(12,0),cloth:array_create(12,0),offx:array_create(12,0),offy:array_create(12,0),outline:0}
+	for (var _u = 0; _u < array_length(global.limbnames); _u++) {
+	_outfit[$ global.limbnames[_u]] = buffer_read(_b, buffer_s8)
+	_outfit.skin[_u] = buffer_read(_b,buffer_s8)
+	_outfit.cloth[_u] = buffer_read(_b,buffer_s8)
+	_outfit.offx[_u] = buffer_read(_b,buffer_s8)
+	_outfit.offy[_u] = buffer_read(_b,buffer_s8)}
+	_outfit.outline = buffer_read(_b,buffer_s8)
+	return _outfit}
+function apply_outfit(_id,_outfit) {
+	with obj_player {if steamID == _id {
+		outfit = _outfit}}}
+function host_relay_outfit(_sender, _outfit) {
+	var _b = buffer_create(70,buffer_grow,1)
+	buffer_write(_b,buffer_u8,NETWORK_PACKETS.OUTFIT)
+	buffer_write(_b,buffer_u64,_sender)
+	outfit_write(_b, _outfit)
+	for (var _i = 0; _i < array_length(obj_Server.playerList); _i++) {
+		if (obj_Server.playerList[_i].steamID != obj_Server.steamID && obj_Server.playerList[_i].steamID != _sender) {
+	net_packet_send(obj_Server.playerList[_i].steamID,_b)}}
+	buffer_delete(_b)}
+function host_send_outfits_to(pid) {
+	for (var _i = 0; _i < array_length(obj_Server.playerList); _i++) {
+	if obj_Server.playerList[_i].steamID != pid && obj_Server.playerList[_i].character != undefined && instance_exists(obj_Server.playerList[_i].character) {
+		var _b = buffer_create(70,buffer_grow,1)
+		buffer_write(_b,buffer_u8,NETWORK_PACKETS.OUTFIT)
+		buffer_write(_b,buffer_u64,obj_Server.playerList[_i].steamID)
+		outfit_write(_b,obj_Server.playerList[_i].character.outfit)
+		net_packet_send(pid,_b)
+		buffer_delete(_b)}}}
+		
+		

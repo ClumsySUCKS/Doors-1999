@@ -17,7 +17,7 @@ resetLobbyList = function () {
 		
 on_net_event = function (evt) {
 	if (evt.type == "lobby_join_failed") {show_debug_message("Could not join that lobby"); return}
-	if (evt.type != "lobby_list") return
+	if (evt.type != "lobby_list") {return}
 	
 	resetLobbyList()
 	if (array_length(evt.lobbies) == 0) {

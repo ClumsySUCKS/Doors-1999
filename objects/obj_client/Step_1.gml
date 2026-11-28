@@ -24,7 +24,6 @@ while(net_packet_receive()){
 							steamID : _steamID,
 							lobbyMemberID : _num
 							})
-			show_debug_message("SPAWN_OTHER handled, created instance " + string(_inst))
 			array_push(playerList, {
 				steamID	 : _steamID,
 				steamName: net_peer_name(_steamID),
@@ -44,13 +43,21 @@ while(net_packet_receive()){
 							steamID: steamID,
 							lobbyMemberID: lobbyMemberID
 						})
-			show_debug_message("SPAWN_SELF handled, created instance " + string(_inst))
 			with _inst {
 				alarm[0] = 100
 				instance_create_layer(0,0,"trans",obj_dark)}
 			playerList[0].character = _inst
 			playerList[0].lobbyMemberID = lobbyMemberID
 			character = _inst
+			if net_is_host() {
+				host_relay_outfit(steamID,global.defcreate)}
+			else {
+			var _b = buffer_create(70, buffer_grow, 1)
+			buffer_write(_b,buffer_u8,NETWORK_PACKETS.OUTFIT)
+			buffer_write(_b,buffer_u64,steamID)
+			outfit_write(_b,global.defcreate)
+			net_packet_send(net_host_id(),_b)
+			buffer_delete(_b)}
 			break
 
 		case NETWORK_PACKETS.SERVER_PLAYER_INPUT:
@@ -78,8 +85,7 @@ while(net_packet_receive()){
 		if _flag == 255 {
 			var _ms = buffer_read(inbuf, buffer_s32)
 			var _fwd = buffer_read(inbuf, buffer_u8)
-			show_debug_message("DOOR_GATHER recv: ms=" + string(_ms) + " fwd=" + string(_fwd))
-			set_gather_timer_display(_ms,_fwd)}
+			set_gather_timer_display(_ms,_fwd)} break
 		case NETWORK_PACKETS.OUTFIT:
 		var _subject = buffer_read(inbuf, buffer_u64)
 		var _outfit_in = outfit_read(inbuf)

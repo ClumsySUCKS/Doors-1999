@@ -1,5 +1,4 @@
 function paddle_movement(){
-	
 
 
 

@@ -1,8 +1,5 @@
 function get_forward_door(){
 	if (instance_exists(doorexit)) return doorexit
-	if (instance_exists(doorexitb)) return doorexitb
-	if (instance_exists(doorexitr)) return doorexitr
-	if (instance_exists(doorexity)) return doorexity
 	if (instance_exists(doorexit_locked)) return doorexit_locked
 	if (instance_exists(sidexitL)) return sidexitL
 	if (instance_exists(sidexitR)) return sidexitR
@@ -11,27 +8,39 @@ function get_forward_door(){
 }
 
 function enter_new_room(_door_index, _going_forward) {
-	var _marker = _going_forward ? get_forward_door() : (instance_exists(doorstart) ? doorstart : noone)
-	var _mx = (_marker != noone) ? _marker.x : 0
-	var _my = (_marker != noone) ? _marker.y : 0
-	instance_destroy(obj_SpawnPoint)
-	instance_create_layer(_mx,_my,"Instances",obj_SpawnPoint)
+	global.areforward = _going_forward
 	global.doorcount = _door_index
 	go_to_room(_door_index)}
 	
 function respawn_other_players() {
+	with (obj_player) {
+	if !isLocal {instance_destroy()}}
 	var _owner = instance_exists(obj_Server) ? obj_Server : (instance_exists(obj_Client) ? obj_Client : noone)
-	if _owner == noone return
+	if _owner == noone {return}
 	var _layer = layer_get_id("Player")
 	for (var _i = 0; _i < array_length(_owner.playerList); _i++) {
 		var _p = _owner.playerList[_i]
 		if (_p.steamID == _owner.steamID) continue
-		var _pos = grab_spawn_point(0)
+		var _pos = get_arrive_pos(_p.lobbyMemberID)
+		var _dupes = 0
+with (obj_player) {if steamID == _p.steamID {_dupes++}}
+show_debug_message("respawn " + string(_p.steamID) + " in " + room_get_name(room) + " already_here=" + string(_dupes))
+
 		var _inst = instance_create_layer(_pos.x,_pos.y,_layer, obj_player, {
 			steamName: _p.steamName,
 			steamID : _p.steamID,
 			lobbyMemberID : _p.lobbyMemberID})
 		_owner.playerList[_i].character = _inst}}
+function get_arrive_pos(_index) {
+	if global.areforward == true {
+		return grab_spawn_point(_index)}
+		if instance_exists(doorexit) {
+			return {x: doorexit.x,y:doorexit.y + 24}}
+		if instance_exists(sidexitL) {
+			return {x: sidexitL.x + 24,y:sidexitL.y}}
+		if instance_exists(sidexitR) {
+			return {x:sidexitR.x - 24,y:sidexitR.y}}
+		else {return grab_spawn_point(_index)}}
 		
 function send_gather_status(_forward, _is_near) {
 	if net_is_host() {
@@ -62,7 +71,7 @@ function host_update_gather_timer() {
 			var _sid = obj_Server.playerList[_i].steamID
 			var _entry = ds_map_exists(door_gather_state, _sid) ? door_gather_state[? _sid] : {forward:false, backward:false}
 			if _entry.forward {_any_forward = true} else {_all_forward = false}
-			if _entry.backward {_any_backward = true} else {_any_backward = false}}
+			if _entry.backward {_any_backward = true} else {_all_backward = false}}
 			if _any_forward || _any_backward {
 				if gather_timer < 0 {gather_timer = GATHER_TIMEOUT}
 				gather_timer -= (1000/room_speed)} else {
@@ -83,7 +92,7 @@ function host_update_gather_timer() {
 					
 			var _timed_out = (gather_timer >= 0 && gather_timer <= 0)
 			var _go_forward = _all_forward || (_timed_out && _any_forward)
-			var _go_backward = !_go_forward && (_any_backward || (_timed_out && _any_backward))
+			var _go_backward = !_go_forward && (_all_backward || (_timed_out && _any_backward))
 			
 			if (_go_forward) {with (obj_Server) {door_transition(1)}}
 			else if (_go_backward) {with obj_Server {door_transition(-1)}}}}

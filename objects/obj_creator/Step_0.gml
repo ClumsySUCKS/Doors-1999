@@ -4,18 +4,18 @@ if keyboard_check_pressed(ord("F")) {
 	alarm[1] = 48}
 	
 if keyboard_check_pressed(ord("D")) && mode != 3 {
-	if col == 2 {col = 0 show_debug_message("row " + string(row) + " col " + string(col))}
+	if col == 2 {col = 0}
 	else {
-	col++ show_debug_message("row " + string(row) + " col " + string(col))}}
+	col++}}
 if keyboard_check_pressed(ord("A")) && mode != 3 {
-if col == 0 {col = 2 show_debug_message("row " + string(row) + " col " + string(col))}
-else {col-- show_debug_message("row " + string(row) + " col " + string(col))}}
+if col == 0 {col = 2}
+else {col--}}
 if keyboard_check_pressed(ord("W")) {
-if row == 0 {row = array_length(global.limbnames) show_debug_message("row " + string(row) + " col " + string(col))}
-else {row-- show_debug_message("row " + string(row) + " col " + string(col))}}
+if row == 0 {row = array_length(global.limbnames)}
+else {row--}}
 if keyboard_check_pressed(ord("S")) {
-if row == array_length(global.limbnames){row = 0 show_debug_message("row " + string(row) + " col " + string(col))}
-else {row++ show_debug_message("row " + string(row) + " col " + string(col))}}
+if row == array_length(global.limbnames){row = 0}
+else {row++}}
 if row > 0 {sel = global.limbnames[row - 1]}
 if keyboard_check_pressed(ord("Q")) {
 	if mode == 3 {mode = 0 col = 0 }
@@ -40,26 +40,24 @@ if mode == 0 {
 		sel_pos = array_get_index(global.limbnames,sel)
         if col == 0 {if outfit[$ sel] == low {outfit[$ sel] = global.limbcount[sel_pos] - 1}
         else {
-            outfit[$ sel] = outfit[$ sel] - 1}
-    show_debug_message("outfit." + sel + " is now " + string(outfit[$ sel]))}
+            outfit[$ sel] = outfit[$ sel] - 1}}
         if col == 1 {if outfit[$ sel] == global.limbcount[sel_pos] - 1 {outfit[$ sel] = low}
 else {
-outfit[$ sel] = outfit[$ sel] + 1}
-show_debug_message("outfit." + sel + " is now " + string(outfit[$ sel]))}
+outfit[$ sel] = outfit[$ sel] + 1}}
 		if col == 2 {isgrid = true}}
 
 		else
 		{if col == 0{
 			if cur == 0{
-				cur = array_length(global.chardef) - 1  show_debug_message(cur)
-				outfit = variable_clone(global.chardef[cur]) show_debug_message(outfit)}
-				else {cur-- show_debug_message(cur)
-					outfit = variable_clone(global.chardef[cur]) show_debug_message(outfit)}}
+				cur = array_length(global.chardef) - 1
+				outfit = variable_clone(global.chardef[cur])}
+				else {cur--
+					outfit = variable_clone(global.chardef[cur])}}
 		
-			if col == 1{if cur == array_length(global.chardef) - 1{cur = 0 show_debug_message(cur)
-				outfit = variable_clone(global.chardef[cur]) show_debug_message(outfit)}
-			else {cur++ show_debug_message(cur)
-				outfit = variable_clone(global.chardef[cur]) show_debug_message(outfit)}}
+			if col == 1{if cur == array_length(global.chardef) - 1{cur = 0
+				outfit = variable_clone(global.chardef[cur])}
+			else {cur++
+				outfit = variable_clone(global.chardef[cur])}}
 			if col == 2 {isgrid = true}}}
 if mode == 1 {
 	if row > 0 {sel = global.limbnames[row - 1]
@@ -126,13 +124,13 @@ else if isgrid {
 				case 2: outfit.cloth[sel_pos] = grider break}}}}
 else if ismove {
 	if keyboard_check_pressed(ord("A")) {
-		outfit.offx[sel_pos] = clamp(outfit.offx[sel_pos]--,-30,30) show_debug_message(string(outfit.offx[sel_pos]))}
+		outfit.offx[sel_pos] = clamp(outfit.offx[sel_pos]- 1,-30,30)}
 	if keyboard_check_pressed(ord("D")) {
-		outfit.offx[sel_pos] = clamp(outfit.offx[sel_pos]++,-30,30) show_debug_message(string(outfit.offx[sel_pos]))}
+		outfit.offx[sel_pos] = clamp(outfit.offx[sel_pos]+ 1,-30,30)}
 	if keyboard_check_pressed(ord("W")) {
-		outfit.offy[sel_pos] = clamp(outfit.offy[sel_pos]--,-30,30) show_debug_message(string(outfit.offy[sel_pos]))}
+		outfit.offy[sel_pos] = clamp(outfit.offy[sel_pos]- 1,-30,30)}
 	if keyboard_check_pressed(ord("S")) {
-		outfit.offy[sel_pos] = clamp(outfit.offy[sel_pos]++,-30,30) show_debug_message(string(outfit.offy[sel_pos]))}
+		outfit.offy[sel_pos] = clamp(outfit.offy[sel_pos]+ 1,-30,30)}
 	if keyboard_check_pressed(ord("F")) {
 	ismove = false}}
 if global.godown {godo = godo - 15}

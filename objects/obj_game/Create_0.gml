@@ -30,3 +30,4 @@ global.charasilo = shader_get_uniform(sh_playercolours, "u_silo")
 global.defcreate = variable_clone(global.chardef[0])
 global.rom = undefined
 global.ogfont = draw_get_font()
+global.areforward = true

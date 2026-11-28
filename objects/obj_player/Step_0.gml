@@ -40,10 +40,14 @@ if (inCutscene && hasPressed) && !count {
 if isLocal || isHost {
     paddle_movement()
 	if (isLocal && !isHost) {
-	if  (point_distance(x,y,tx,ty) > 8) {
-		x = lerp(x, tx, 0.05)
-		y = lerp(y, ty, 0.05)}}
-} else {
+		if point_distance(x,y,tx,ty) > 24 {
+			getdrag = true}
+		if getdrag == true {
+		var newx = lerp(x,tx,0.05)
+		var newy = lerp(y,ty,0.05)
+	if !place_meeting(newx,y,collidewith) {x = newx}
+	if !place_meeting(x,newy,collidewith) {y = newy}}
+	if floor(point_distance(x,y,tx,ty)) <= 10 {getdrag = false}}} else {
 	var _s = pos_buffer_sample(pos_buffer, current_time - 150)
 	if (!is_undefined(_s)) {
 		x = _s.x

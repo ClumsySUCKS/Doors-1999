@@ -1,4 +1,11 @@
-
+show_debug_message("room " + room_get_name(room) + " door " + string(global.doorcount) + " players " + string(instance_number(obj_player)))
+with (obj_player) {show_debug_message("  steamID " + string(steamID) + " local " + string(isLocal) + " persistent " + string(persistent))}
+if room != rm_reception && variable_global_exists("room_seed") {
+	random_set_seed(global.room_seed + global.doorcount + 1000)
+	var _sets = [collisonhotelts,collisonhotelts_b,collisonhotelts_y,collisonhotelts_r]
+	var _pick = irandom(3)
+	if layer_exists("col") {
+		tilemap_tileset(layer_tilemap_get_id("col"), _sets[_pick])}}
 
 
 
