@@ -37,9 +37,9 @@ function get_arrive_pos(_index) {
 		if instance_exists(doorexit) {
 			return {x: doorexit.x,y:doorexit.y + 24}}
 		if instance_exists(sidexitL) {
-			return {x: sidexitL.x + 24,y:sidexitL.y}}
+			return {x: sidexitL.x - 24,y:sidexitL.y}}
 		if instance_exists(sidexitR) {
-			return {x:sidexitR.x - 24,y:sidexitR.y}}
+			return {x:sidexitR.x + 24,y:sidexitR.y}}
 		else {return grab_spawn_point(_index)}}
 		
 function send_gather_status(_forward, _is_near) {

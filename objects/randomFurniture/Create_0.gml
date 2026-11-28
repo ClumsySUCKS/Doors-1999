@@ -43,3 +43,15 @@ if otherObj != noone
 	}
 }
 global.s = false
+openStep = function () {
+	canpresse = false
+    if image_index < 3
+       {image_index = image_index + 1}
+    canCount = canCount + 1
+	if image_index == 1
+       {instance_create_layer(x + 4, y + 5, "Drawer", drawerspawn1)}
+       else if image_index == 2
+          {instance_create_layer(x + 4, y + 2, "Drawer", drawerspawn2)}
+          else if image_index == 3
+             {instance_create_layer(x + 4, y - 1, "Drawer", drawerspawn3)}
+     alarm[0] = 30}

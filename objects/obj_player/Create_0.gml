@@ -36,7 +36,10 @@ ty = y
 facing = "D"
 getdrag = false
 pos_buffer = [{x:x, y:y, t:current_time}]
-outfit = variable_clone(global.defcreate)	
+outfit = variable_clone(global.defcreate)
+if !isLocal {
+	if ds_map_exists(global.playerout, steamID) {
+		outfit = variable_clone(global.playerout[? steamID])}}
 var getName = array_get_index(global.limbnames,"chest")
 var getPosSkin = outfit.skin[getName]
 skincol_give(getPosSkin)

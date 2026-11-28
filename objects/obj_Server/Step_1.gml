@@ -31,7 +31,7 @@ while(net_packet_receive()){
 		case NETWORK_PACKETS.OUTFIT:
 		buffer_read(inbuf, buffer_u64)
 		var _outfit_in = outfit_read(inbuf)
-		apply_outfit(_sender, _outfit_in)
+		apply_outfit(_sender, _outfit_in) 
 		host_relay_outfit(_sender, _outfit_in)
 		break
 		default:

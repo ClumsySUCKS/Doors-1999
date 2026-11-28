@@ -22,6 +22,7 @@ global.chardef = [{legL:0, legR:0, hip_acc:-1,armL:0,armR:0,chest:0,head:0,mouth
  {legL:3,legR:3,hip_acc:-1,armL:3,armR:3,chest:3,head:3,mouth:-1,eyesL:3,eyesR:3,face_acc:-1,head_acc:-1,skin:[16,19,19,16,19,19,0,14,14,0,0,0],cloth:[17,18,16,17,18,16,0,5,5,0,0,0],offx:array_create(12,0),offy:array_create(12,0),outline:20}]
 global.limbnames = ["legL","legR","chest","armL","armR","head","mouth","eyesL","eyesR","hip_acc","face_acc","head_acc"]
 global.limbcount = [3,3,3,3,3,3,2,2,2,1,0,1]
+global.playerout = ds_map_create()
 global.charatint = shader_get_uniform(sh_playercolours, "u_tint")
 global.charaline = shader_get_uniform(sh_playercolours,"u_outline")
 global.charaskin = shader_get_uniform(sh_playercolours, "u_skin")

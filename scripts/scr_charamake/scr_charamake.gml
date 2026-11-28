@@ -127,8 +127,10 @@ function outfit_read(_b) {
 	_outfit.outline = buffer_read(_b,buffer_s8)
 	return _outfit}
 function apply_outfit(_id,_outfit) {
+		global.playerout[? _id] = _outfit
 	with obj_player {if steamID == _id {
-		outfit = _outfit}}}
+		outfit = _outfit
+		}}}
 function host_relay_outfit(_sender, _outfit) {
 	var _b = buffer_create(70,buffer_grow,1)
 	buffer_write(_b,buffer_u8,NETWORK_PACKETS.OUTFIT)
