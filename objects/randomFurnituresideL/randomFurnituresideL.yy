@@ -11,8 +11,8 @@
   "name":"randomFurnituresideL",
   "overriddenProperties":[],
   "parent":{
-    "name":"Mechanics",
-    "path":"folders/_Objects/room/Mechanics.yy",
+    "name":"mechanics",
+    "path":"folders/_Objects/game/mechanics.yy",
   },
   "parentObjectId":null,
   "persistent":false,

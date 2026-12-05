@@ -108,4 +108,15 @@ function set_gather_timer_display(_ms,_forward) {
 			var _dy = (_door != noone) ? (_door.y - 32) : 0
 			instance_create_layer(_dx, _dy, "HUD", obj_door_timer)}
 			with (obj_door_timer) {image_index = _digit}}
+function send_drawer_open(_x,_y) {
+	var _b = buffer_create(10,buffer_grow,1)
+	buffer_write(_b,buffer_u8,NETWORK_PACKETS.DRAWER_OPEN)
+	buffer_write(_b,buffer_u16,_x)
+	buffer_write(_b,buffer_u16,_y)
+	if net_is_host() {
+	for (var _i = 0; _i < array_length(obj_Server.playerList); _i++) 
+	{if obj_Server.steamID != obj_Server.playerList[_i].steamID {net_packet_send(obj_Server.playerList[_i].steamID, _b)}}}
+	else {net_packet_send(net_host_id(),_b)}
+	buffer_delete(_b)}
+	
 	

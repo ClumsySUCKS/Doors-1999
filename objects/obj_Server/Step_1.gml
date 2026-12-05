@@ -37,6 +37,21 @@ while(net_packet_receive()){
 		default:
 			show_debug_message("Unknown packet received: "+string(_type))
 			break
+		case NETWORK_PACKETS.DRAWER_OPEN:
+		var _x = buffer_read(inbuf,buffer_u16)
+		var _y = buffer_read(inbuf, buffer_u16)
+		with (randomFurniture) {if x == _x && y == _y {open_step()}}
+		with (randomFurnituresideL) {if x == _x && y == _y {open_step()}}
+		with (randomFurnituresideR) {if x == _x && y == _y {open_step()}}
+		for (var _i = 0; _i < array_length(obj_Server.playerList); _i++) {
+			if obj_Server.playerList[_i].steamID != _sender && obj_Server.playerList[_i].steamID != obj_Server.steamID {
+				var _c = buffer_create(5,buffer_grow,1)
+				buffer_write(_c,buffer_u8,NETWORK_PACKETS.DRAWER_OPEN)
+				buffer_write(_c,buffer_u16,_x)
+				buffer_write(_c,buffer_u16,_y)
+				net_packet_send(obj_Server.playerList[_i].steamID,_c)
+				buffer_delete(_c)}}
+			break
 	}
 	
 }

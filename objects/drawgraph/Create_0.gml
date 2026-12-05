@@ -15,6 +15,7 @@ characters = 0
 choosetext = text[irandom(2)]
 message_length = string_length(choosetext)
 count = 1
+alpha = 0
 po = false
 gl = false
 walk_timer = 0

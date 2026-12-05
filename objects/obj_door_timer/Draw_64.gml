@@ -1,0 +1,5 @@
+var _gx = x - camera_get_view_x(view_camera[0])
+var _gay = y - camera_get_view_y(view_camera[0])
+var _sex = display_get_gui_width() / camera_get_view_width(view_camera[0])
+var _sy = display_get_gui_height() / camera_get_view_height(view_camera[0])
+draw_sprite_ext(sprite_index,image_index,_gx * _sex,_gay * _sy,_sex,_sy,0,c_white,1)

@@ -22,14 +22,14 @@ if sprite_index == drawerF
                 {canpresse = false
                     alarm[0] = 5
                     exit}
-			openStep()}}}}
+			open_step(true)
+			send_drawer_open(x,y)}}}}
 if sprite_index == closetF
 {if canpresse == true
     {canpresse = false
         if obj_player.x > x && obj_player.x < x + 20
         {global.lastx = obj_player.x 
             global.lasty = obj_player.y
-            
             global.bid = id
             global.isHiding = true
             global.canMove = false

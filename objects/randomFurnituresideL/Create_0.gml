@@ -1,4 +1,5 @@
 canpresse = true
+haskey = false
 furniture = [drawerS, drawerS, drawerS]
 if irandom(0) == 0
 {
@@ -21,3 +22,20 @@ if sprite_index == drawerS
 }
 	
 }
+open_step = function (_my = false) {
+	canpresse = false
+    if image_index < 3
+       {image_index = image_index + 1}
+	  if variable_instance_exists(id,"haskey") && haskey && image_index == keystep {
+			instance_create_layer(x + 3,bbox_top,"dark",obj_key)}
+    canCount = canCount + 1
+	if image_index == 1
+       {instance_create_layer(x + 8, y + 2, "Drawer", drawerspawn1, { 
+		   _my : _my})}
+       else if image_index == 2
+          {instance_create_layer(x + 8, y - 1, "Drawer", drawerspawn2, {
+			  _my : _my})}
+          else if image_index == 3
+             {instance_create_layer(x + 8, y - 8, "Drawer", drawerspawn3, {
+				 _my : _my})}
+     alarm[0] = 30}

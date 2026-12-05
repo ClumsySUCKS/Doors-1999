@@ -1,5 +1,7 @@
 get_controls(isHost,isLocal) 
 if stoolpotential {closetstool = instance_nearest(x,y,obj_reception_stool_top_U)}
+if isLocal && keyboard_check_pressed(ord("E")) && instance_exists(obj_key) && point_distance(x,y,obj_key.x,obj_key.y) < 25 {
+		if !array_contains(playeritems,"key") {array_push(playeritems, "key") show_debug_message(playeritems)}}
 if (stoolpotential && !hasPressed) {
    
     var playerhopsprites = [spr_chara_noob_hop, spr_chara_av_hop]
@@ -19,8 +21,6 @@ if (stoolpotential && !hasPressed) {
         image_speed = 1
     }
 }
-
-
 if (inCutscene && hasPressed) && !count {
     var playerhopsprites = [spr_chara_noob_hop, spr_chara_av_hop]
     

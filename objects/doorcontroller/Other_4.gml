@@ -3,11 +3,21 @@ with (obj_player) {show_debug_message("  steamID " + string(steamID) + " local "
 if room != rm_reception && variable_global_exists("room_seed") {
 	random_set_seed(global.room_seed + global.doorcount + 1000)
 	var _sets = [collisonhotelts,collisonhotelts_b,collisonhotelts_y,collisonhotelts_r]
+	var _doorsets = [spr_door_side,spr_doorb_side,spr_doory_side,spr_doorr_side]
 	var _pick = irandom(3)
 	if layer_exists("col") {
-		tilemap_tileset(layer_tilemap_get_id("col"), _sets[_pick])}}
-
-
+		var _layers = ["col","AbovePlayer","Extracol"]
+		for (var _i = 0; _i < array_length(_layers); _i++) {
+		if layer_exists(_layers[_i]) {
+		tilemap_tileset(layer_tilemap_get_id(_layers[_i]), _sets[_pick])}}
+		if room == rm_locked1 {var _drawers = []
+		with randomFurniture {if sprite_index == drawerF {array_push(_drawers,id)}}
+		with randomFurnituresideL {if sprite_index == drawerS {array_push(_drawers,id)}}
+		with randomFurnituresideR {if sprite_index == drawerSR {array_push(_drawers,id)}}
+		if array_length(_drawers) > 0 {
+		var chosen = _drawers[irandom(array_length(_drawers) - 1)]
+		var _step = 1 + irandom(2)
+		with chosen {haskey = true keystep = _step}}}}}
 
 
 

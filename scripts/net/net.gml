@@ -146,7 +146,7 @@ function net_lobby_join(code) {
     code = string_upper(code)
     var dash = string_pos("-", code)
     var tag = (dash > 1) ? string_copy(code, 1, dash - 1) : global.net_region
-    net_connect(tag, { kind: "join", code: code, name: global.player_name })
+    net_connect(tag, {kind: "join", code: code, name: global.player_name})
 }
 
 function net_lobby_leave() {

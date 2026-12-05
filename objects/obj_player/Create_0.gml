@@ -8,7 +8,7 @@ move_speed = 1 trueplayer = id inCutscene = false hasPressed = false count = 0
 sprite_index = global.playerupstandsprites[lobbyMemberID]
 if layer_exists("Player") {
 pdepth = layer_get_depth("Player")} 
-canTeleport = false  stoolpotential = false closetpotential = false
+canTeleport = false  stoolpotential = false closetpotentialD = false closetpotentialL = false closetpotentialR = false
 exityes = false hasPressed = false
 global.isHiding = false    inCutscene = false
 global.rushSpawn = false
@@ -28,7 +28,9 @@ if !instance_exists(doorcontroller) {
 	instance_create_depth(0,0,-10,doorcontroller)}
 init_controls()
 if room == rm_reception {stoolpotential = true}
-if instance_exists(randomFurniture) {closetpotential = true}
+if instance_exists(randomFurniture) {closetpotentialD = true}
+if instance_exists(randomFurnituresideL) {closetpotentialL = true}
+if instance_exists(randomFurnituresideR) {closetpotentialR = true}
 if (is_undefined(lobbyMemberID)) {lobbyMemberID = 0
 self.sprite_index = global.playerupstandsprites[lobbyMemberID]}
 tx = x

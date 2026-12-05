@@ -91,6 +91,13 @@ while(net_packet_receive()){
 		var _outfit_in = outfit_read(inbuf)
 		apply_outfit(_subject, _outfit_in)
 			break
+		case NETWORK_PACKETS.DRAWER_OPEN:
+		var _x2 = buffer_read(inbuf,buffer_u16)
+		var _y2 = buffer_read(inbuf,buffer_u16)
+		with (randomFurniture) {if x == _x2 && y == _y2 {open_step()}}
+		with (randomFurnituresideL) {if x == _x2 && y == _y2 {open_step()}}
+		with (randomFurnituresideR) {if x == _x2 && y == _y2 {open_step()}}
+		break
 	}
 }
 
